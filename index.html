@@ -13,22 +13,31 @@
   :root{
     --bg:#0e1a14; --card:#16261e; --card2:#1d3329; --line:#2a4436;
     --green:#37d67a; --green2:#1f9e54; --red:#ff5d5d; --gold:#ffcf5c;
-    --txt:#eaf5ee; --dim:#9db8a8;
+    --txt:#eaf5ee; --dim:#9db8a8; --shadow:rgba(0,0,0,.35);
+  }
+  body.light{
+    --bg:#f2f6f0; --card:#ffffff; --card2:#eaf1ea; --line:#cfddcf;
+    --green:#1f9e54; --green2:#157a3e; --red:#d33; --gold:#c8931b;
+    --txt:#152419; --dim:#5c6f60; --shadow:rgba(0,0,0,.12);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{margin:0; background:var(--bg); color:var(--txt);
-    font-family:"Segoe UI",Tahoma,Arial,sans-serif; min-height:100vh}
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif; min-height:100vh; transition:background .2s,color .2s}
   header{position:sticky; top:0; z-index:10; background:var(--bg);
     border-bottom:1px solid var(--line); padding:14px 16px; display:flex;
     align-items:center; justify-content:space-between}
   header h1{font-size:20px; margin:0}
   header h1 span{color:var(--green)}
-  main{max-width:560px; margin:0 auto; padding:16px 16px 90px}
+  .hbtns{display:flex; gap:8px}
+  .hbtns button{background:var(--card2); border:1px solid var(--line); color:var(--txt);
+    border-radius:12px; width:40px; height:40px; font-size:17px; cursor:pointer}
+  main{max-width:560px; margin:0 auto; padding:16px 16px 96px}
   .card{background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:16px; margin-bottom:14px}
+    padding:16px; margin-bottom:14px; box-shadow:0 2px 10px var(--shadow)}
   .btn{display:block; width:100%; padding:15px; border:none; border-radius:14px;
     font-size:17px; font-weight:700; cursor:pointer; font-family:inherit;
-    background:var(--green); color:#06210f; margin-top:10px}
+    background:var(--green); color:#fff; margin-top:10px}
+  body:not(.light) .btn{color:#06210f}
   .btn:active{transform:scale(.98)}
   .btn.secondary{background:var(--card2); color:var(--txt); border:1px solid var(--line)}
   .btn.danger{background:transparent; color:var(--red); border:1px solid var(--red)}
@@ -51,19 +60,20 @@
   .tot{font-weight:800; font-size:17px}
   .tabs{position:fixed; bottom:0; left:0; right:0; display:flex; background:var(--card);
     border-top:1px solid var(--line); z-index:20}
-  .tabs button{flex:1; padding:12px 4px 14px; background:none; border:none; color:var(--dim);
-    font-size:12.5px; cursor:pointer; font-family:inherit}
+  .tabs button{flex:1; padding:10px 2px 14px; background:none; border:none; color:var(--dim);
+    font-size:11.5px; cursor:pointer; font-family:inherit}
   .tabs button.on{color:var(--green); font-weight:700}
-  .tabs button .ic{display:block; font-size:20px; margin-bottom:2px}
+  .tabs button .ic{display:block; font-size:19px; margin-bottom:2px}
   .hitem{background:var(--card); border:1px solid var(--line); border-radius:16px;
-    padding:14px 16px; margin-bottom:12px}
+    padding:14px 16px; margin-bottom:12px; box-shadow:0 2px 8px var(--shadow)}
   .hitem .top{display:flex; justify-content:space-between; align-items:center; gap:8px}
   .hdate{color:var(--dim); font-size:13px}
   .hwinner{font-weight:700; margin-top:6px}
   .hmeta{color:var(--dim); font-size:13.5px; margin-top:4px}
-  .hactions{display:flex; gap:8px; margin-top:10px}
+  .hactions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
   .chip{display:inline-block; background:var(--card2); border-radius:20px;
     padding:4px 12px; font-size:13px; margin:3px 2px}
+  .chip.gold{background:var(--gold); color:#231a02; font-weight:700}
   .empty{text-align:center; color:var(--dim); padding:40px 10px; line-height:1.9}
   .rules h3{color:var(--green); font-size:16px; margin:18px 0 8px}
   .rules p, .rules li{color:var(--txt); line-height:1.9; font-size:15px}
@@ -74,38 +84,76 @@
   .scorerow{display:flex; align-items:center; gap:10px; margin-bottom:8px}
   .scorerow .nm{flex:1; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .scorerow input{width:90px; flex:none; text-align:center}
-  .hidden{display:none}
-  .confirmline{display:flex; gap:8px; align-items:center; margin-top:10px;
+  .confirmline{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap;
     background:#3a1d1d; border:1px solid var(--red); border-radius:12px; padding:10px 12px; font-size:14px}
+  body.light .confirmline{background:#ffe9e9}
   .confirmline button{border:none; border-radius:10px; padding:8px 14px; font-family:inherit;
     font-size:14px; cursor:pointer}
   .yesd{background:var(--red); color:#fff}
   .nod{background:var(--card2); color:var(--txt)}
+  .pitem{display:flex; justify-content:space-between; align-items:center; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; cursor:pointer}
+  .pitem .pn{font-weight:700; font-size:16px}
+  .pitem .ps{color:var(--dim); font-size:13px; margin-top:3px}
+  .rankrow{display:flex; align-items:center; gap:10px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px}
+  .rankrow .rk{font-size:20px; width:34px; text-align:center; flex:none}
+  .rankrow .rn{flex:1; font-weight:700}
+  .rankrow .rs{color:var(--dim); font-size:12.5px; margin-top:2px; font-weight:400}
+  .rankrow .rt{flex:none}
+  .statgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .statbox{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center}
+  .statbox .sv{font-size:22px; font-weight:800; color:var(--green)}
+  .statbox .sl{font-size:12.5px; color:var(--dim); margin-top:4px}
+  .chart{display:flex; align-items:flex-end; gap:6px; height:130px; margin-top:14px; padding:0 2px}
+  .bar{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end}
+  .bar .bv{font-size:10px; color:var(--dim)}
+  .bar .bb{width:100%; max-width:26px; background:var(--green); border-radius:6px 6px 2px 2px; min-height:3px}
+  .bar .bl{font-size:10px; color:var(--dim)}
+  .setrow{display:flex; justify-content:space-between; align-items:center; padding:14px 4px; border-bottom:1px solid var(--line)}
+  .setrow:last-child{border-bottom:none}
+  .setrow .sl2{font-size:15.5px; font-weight:600}
+  .setrow .sd{font-size:12.5px; color:var(--dim); margin-top:2px}
+  .switch{position:relative; width:52px; height:30px; flex:none; cursor:pointer}
+  .switch input{opacity:0; width:0; height:0}
+  .slider{position:absolute; inset:0; background:var(--card2); border:1px solid var(--line); border-radius:30px; transition:.2s}
+  .slider:before{content:""; position:absolute; width:22px; height:22px; border-radius:50%;
+    background:var(--dim); top:3px; right:4px; transition:.2s}
+  .switch input:checked + .slider{background:var(--green2); border-color:var(--green2)}
+  .switch input:checked + .slider:before{transform:translateX(-21px); background:#fff}
 </style>
 </head>
 <body>
 <header>
   <h1>🃏 عداد <span>سكرو</span></h1>
-  <div id="hdrRight"></div>
+  <div class="hbtns">
+    <button onclick="toggleTheme()" title="فاتح/غامق" id="themeBtn">🌙</button>
+    <button onclick="go('settings')" title="الإعدادات">⚙️</button>
+  </div>
 </header>
 <main id="app"></main>
 <nav class="tabs" id="tabs"></nav>
+<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importBackup(event)">
 
 <script>
 "use strict";
 /* ====== storage ====== */
-const CUR_KEY='skrew.current.v2', HIS_KEY='skrew.history.v2', YEAR_MS=365*24*3600*1000;
+const CUR_KEY='skrew.current.v2', HIS_KEY='skrew.history.v2', SET_KEY='skrew.settings.v2', YEAR_MS=365*24*3600*1000;
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
+let settings=Object.assign({theme:'dark',sound:true},load(SET_KEY,{}));
+function saveSettings(){save(SET_KEY,settings);}
+
 /* ====== state ====== */
-let screen='home';           // home | setup | game | addround | history | hdetail | rules
-let cur=load(CUR_KEY,null);  // {players:[..], rounds:[{scores:[], caller:int|null}], started:iso}
+let screen='home';           // home|setup|game|addround|history|hdetail|rules|rank|stats|pdetail|settings
+let cur=load(CUR_KEY,null);
 let hist=load(HIS_KEY,[]);
-let detailId=null, pendingDelete=null, confirmClearAll=false;
+let detailId=null, pendingDelete=null, confirmClearAll=false, confirmImport=null;
+let detailPlayer=null;
 let draftNames=['',''], draftScores=[], draftCaller='';
 
-/* prune anything older than a year */
+/* prune games older than a year */
 (function(){const now=Date.now();const kept=hist.filter(g=>now-new Date(g.date).getTime()<YEAR_MS);
   if(kept.length!==hist.length){hist=kept;save(HIS_KEY,hist);}})();
 
@@ -116,57 +164,202 @@ function fmtDate(iso){const d=new Date(iso);
   +' - '+d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});}
 function winnerIdxs(t){const m=Math.min(...t);return t.map((v,i)=>v===m?i:-1).filter(i=>i>=0);}
 function loserIdx(t){const m=Math.max(...t);return t.indexOf(m);}
+function gameWinners(g){return winnerIdxs(g.totals||totals(g)).map(i=>g.players[i]);}
+
+/* ====== stats engine ====== */
+function allPlayers(){const s=new Set();hist.forEach(g=>g.players.forEach(p=>s.add(p)));return [...s];}
+function playerStats(name){
+  let games=0,wins=0,totSum=0,best=null,worst=null;
+  const monthly=new Array(12).fill(null).map(()=>({sum:0,n:0}));
+  const now=new Date();
+  hist.forEach(g=>{
+    const i=g.players.indexOf(name); if(i<0)return;
+    games++;
+    const t=g.totals||totals(g); totSum+=t[i];
+    if(winnerIdxs(t).includes(i))wins++;
+    g.rounds.forEach(r=>{const s=r.scores[i];
+      if(best===null||s<best)best=s; if(worst===null||s>worst)worst=s;});
+    const d=new Date(g.date);
+    const mDiff=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());
+    if(mDiff>=0&&mDiff<12){const slot=11-mDiff;monthly[slot].sum+=t[i];monthly[slot].n++;}
+  });
+  return {games,wins,avg:games?Math.round(totSum/games*10)/10:0,best,worst,monthly};
+}
+function monthGames(off){
+  const now=new Date();const y=now.getFullYear(),m=now.getMonth()-off;
+  const target=new Date(y,m,1);
+  return hist.filter(g=>{const d=new Date(g.date);
+    return d.getFullYear()===target.getFullYear()&&d.getMonth()===target.getMonth();});
+}
+function monthRanking(off){
+  const gs=monthGames(off);const map={};
+  gs.forEach(g=>{const t=g.totals||totals(g);const ws=winnerIdxs(t);
+    g.players.forEach((p,i)=>{map[p]=map[p]||{name:p,games:0,wins:0,tot:0};
+      map[p].games++;map[p].tot+=t[i];if(ws.includes(i))map[p].wins++;});});
+  const arr=Object.values(map);
+  arr.forEach(p=>p.avg=Math.round(p.tot/p.games*10)/10);
+  arr.sort((a,b)=>b.wins-a.wins||a.avg-b.avg);
+  return arr;
+}
+function kingTitle(name){
+  const r=monthRanking(0);
+  if(!r.length)return null;
+  if(r[0].name===name&&r[0].wins>0)return '👑 ملك السكرو';
+  if(r[r.length-1].name===name&&r.length>1)return '🐢 أكبر سكرو';
+  return null;
+}
+
+/* ====== sound (WebAudio, no files) ====== */
+let actx=null;
+function beep(kind){
+  if(!settings.sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime;
+    const notes=kind==='end'?[523.25,659.25,783.99]:[659.25,783.99];
+    notes.forEach((f,i)=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+i*0.12);
+      g.gain.exponentialRampToValueAtTime(0.12,t+i*0.12+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.12+0.35);
+      o.connect(g);g.connect(actx.destination);
+      o.start(t+i*0.12);o.stop(t+i*0.12+0.4);
+    });
+  }catch(e){}
+}
 
 /* ====== navigation ====== */
-const TABS=[['home','🎮','اللعبة'],['history','📅','النتايج'],['rules','📖','القواعد']];
+const TABS=[['home','🎮','اللعبة'],['rank','🏆','الترتيب'],['history','📅','النتايج'],['stats','📊','إحصائيات'],['rules','📖','القواعد']];
 function go(s){screen=s;pendingDelete=null;confirmClearAll=false;render();window.scrollTo(0,0);}
+function toggleTheme(){settings.theme=settings.theme==='dark'?'light':'dark';saveSettings();applyTheme();}
+function applyTheme(){
+  document.body.classList.toggle('light',settings.theme==='light');
+  document.getElementById('themeBtn').textContent=settings.theme==='light'?'☀️':'🌙';
+  document.querySelector('meta[name=theme-color]').setAttribute('content',settings.theme==='light'?'#f2f6f0':'#0e1a14');
+}
 
 /* ====== game actions ====== */
-function startGame(names){
-  cur={players:names,rounds:[],started:new Date().toISOString()};
-  save(CUR_KEY,cur);go('game');
-}
+function startGame(names){cur={players:names,rounds:[],started:new Date().toISOString()};save(CUR_KEY,cur);go('game');}
 function commitRound(){
   const scores=draftScores.map(v=>{const n=parseInt(v,10);return isNaN(n)?0:n;});
   let caller=draftCaller===''?null:parseInt(draftCaller,10);
-  if(caller!==null){ // classic rule: caller who is not the lowest gets doubled
-    const mn=Math.min(...scores);
-    if(scores[caller]>mn)scores[caller]*=2;
-  }
+  if(caller!==null){const mn=Math.min(...scores);if(scores[caller]>mn)scores[caller]*=2;}
   cur.rounds.push({scores,caller});
-  save(CUR_KEY,cur);go('game');
+  save(CUR_KEY,cur);beep('round');go('game');
 }
 function undoRound(){cur.rounds.pop();save(CUR_KEY,cur);render();}
 function endGame(){
   if(!cur||!cur.rounds.length)return;
   const t=totals(cur);
-  hist.unshift({id:'g'+Date.now(),date:new Date().toISOString(),players:cur.players.slice(),
-    rounds:cur.rounds,totals:t});
+  hist.unshift({id:'g'+Date.now(),date:new Date().toISOString(),players:cur.players.slice(),rounds:cur.rounds,totals:t});
   save(HIS_KEY,hist);
   cur=null;localStorage.removeItem(CUR_KEY);
-  detailId=hist[0].id;go('hdetail');
+  beep('end');detailId=hist[0].id;go('hdetail');
 }
 function deleteGame(id){hist=hist.filter(g=>g.id!==id);save(HIS_KEY,hist);pendingDelete=null;go('history');}
 function clearAll(){hist=[];save(HIS_KEY,hist);confirmClearAll=false;go('history');}
 function samePlayers(id){const g=hist.find(x=>x.id===id);if(g)startGame(g.players.slice());}
-function shareGame(g){
+
+/* ====== sharing ====== */
+function resultText(g){
   const t=g.totals||totals(g),ws=winnerIdxs(t),li=loserIdx(t);
   let txt='🃏 نتيجة السكرو\n📅 '+fmtDate(g.date)+'\n\n';
   const order=g.players.map((p,i)=>i).sort((a,b)=>t[a]-t[b]);
   order.forEach(i=>{txt+=(ws.includes(i)?'👑 ':i===li?'😂 ':'')+g.players[i]+': '+t[i]+'\n';});
   txt+='\nالفائز: '+ws.map(i=>g.players[i]).join(' و ')+' 🏆';
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+  return txt;
+}
+function shareGame(g){window.open('https://wa.me/?text='+encodeURIComponent(resultText(g)),'_blank');}
+
+function drawCard(g){
+  const t=g.totals||totals(g),ws=winnerIdxs(t),li=loserIdx(t);
+  const order=g.players.map((p,i)=>i).sort((a,b)=>t[a]-t[b]);
+  const W=900,H=260+order.length*90+140;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d');
+  const dark=settings.theme!=='light';
+  x.fillStyle=dark?'#0e1a14':'#f2f6f0';x.fillRect(0,0,W,H);
+  x.fillStyle=dark?'#16261e':'#ffffff';
+  roundRect(x,30,30,W-60,H-60,36);x.fill();
+  x.direction='rtl';x.textAlign='right';
+  x.fillStyle=dark?'#eaf5ee':'#152419';
+  x.font='bold 54px Tahoma, Arial';
+  x.fillText('🃏 نتيجة السكرو',W-70,120);
+  x.font='30px Tahoma, Arial';x.fillStyle=dark?'#9db8a8':'#5c6f60';
+  x.fillText(fmtDate(g.date),W-70,175);
+  let y=280;
+  order.forEach((i,idx)=>{
+    const crown=ws.includes(i),turtle=i===li;
+    if(crown){x.fillStyle=dark?'#1d3329':'#eaf1ea';roundRect(x,60,y-52,W-120,76,20);x.fill();}
+    x.fillStyle=crown?(dark?'#37d67a':'#1f9e54'):(dark?'#eaf5ee':'#152419');
+    x.font=(crown?'bold ':'')+'40px Tahoma, Arial';
+    x.fillText((idx+1)+'. '+g.players[i]+(crown?' 👑':turtle?' 🐢':''),W-90,y);
+    x.textAlign='left';x.fillStyle=crown?(dark?'#37d67a':'#1f9e54'):(dark?'#9db8a8':'#5c6f60');
+    x.font='bold 40px Tahoma, Arial';x.fillText(String(t[i]),90,y);
+    x.textAlign='right';
+    y+=90;
+  });
+  x.fillStyle=dark?'#37d67a':'#1f9e54';x.font='bold 38px Tahoma, Arial';
+  x.fillText('🏆 الفائز: '+ws.map(i=>g.players[i]).join(' و '),W-70,y+30);
+  x.fillStyle=dark?'#9db8a8':'#5c6f60';x.font='26px Tahoma, Arial';
+  x.fillText('اتلعبت على عداد سكرو',W-70,H-60);
+  return cv;
+}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function shareImage(g){
+  const cv=drawCard(g);
+  cv.toBlob(async blob=>{
+    const fname='screw-result.png';
+    const file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'نتيجة السكرو'});return;}catch(e){if(e&&e.name==='AbortError')return;}
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
+    document.body.appendChild(a);a.click();a.remove();
+    alert2('الصورة نزلت عندك - ابعتها على واتساب من المعرض');
+  },'image/png');
+}
+
+/* ====== backup / restore ====== */
+function exportBackup(){
+  const data={app:'skrew-counter',version:2,exported:new Date().toISOString(),history:hist,current:cur};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='skrew-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function importBackup(ev){
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);
+    if(!d||d.app!=='skrew-counter'||!Array.isArray(d.history)){alert2('الملف ده مش نسخة احتياطية صح');return;}
+    confirmImport=d;render();
+  }catch(e){alert2('مش قادر أقرا الملف');}};
+  r.readAsText(f);
+}
+function applyImport(){
+  const d=confirmImport;confirmImport=null;
+  const now=Date.now();
+  hist=d.history.filter(g=>g&&g.id&&g.date&&Array.isArray(g.players)&&Array.isArray(g.rounds)&&(now-new Date(g.date).getTime()<YEAR_MS));
+  save(HIS_KEY,hist);
+  if(d.current&&Array.isArray(d.current.players)){cur=d.current;save(CUR_KEY,cur);}
+  go('history');
 }
 
 /* ====== screens ====== */
 function tabsHTML(){
   document.getElementById('tabs').innerHTML=TABS.map(t=>{
-    const on=(t[0]==='home'&&(screen==='setup'||screen==='game'||screen==='addround'||screen==='home'))
-      ||(t[0]==='history'&&(screen==='history'||screen==='hdetail'))
+    const on=(t[0]==='home'&&['home','setup','game','addround'].includes(screen))
+      ||(t[0]==='rank'&&screen==='rank')
+      ||(t[0]==='history'&&['history','hdetail'].includes(screen))
+      ||(t[0]==='stats'&&['stats','pdetail'].includes(screen))
       ||(t[0]==='rules'&&screen==='rules');
     return '<button class="'+(on?'on':'')+'" onclick="go(\''+t[0]+'\')"><span class="ic">'+t[1]+'</span>'+t[2]+'</button>';
   }).join('');
 }
+function alert2(m){const el=document.getElementById('app');el.insertAdjacentHTML('afterbegin','<div class="confirmline" id="alrt"><span>'+esc(m)+'</span><button class="nod" onclick="document.getElementById(\'alrt\').remove()">تمام</button></div>');}
 
 function vHome(){
   if(cur){
@@ -191,17 +384,19 @@ function vSetup(){
       +(draftNames.length>2?'<button class="xbtn" onclick="draftNames.splice('+i+',1);render()">✕</button>':'')+'</div>';
   });
   if(draftNames.length<12)h+='<button class="btn secondary small" onclick="draftNames.push(\'\');render()">+ ضيف لاعب</button>';
+  const known=allPlayers();
+  if(known.length)h+='<div style="margin-top:10px">'+known.map(p=>'<span class="chip" style="cursor:pointer" onclick="addKnown(\''+esc(p).replace(/'/g,"\\'")+'\')">'+esc(p)+' +</span>').join('')+'</div>';
   h+='<button class="btn" onclick="goSetup()">يلا نبدأ 🚀</button></div>';
   h+='<div class="note">الوضع: كلاسيكي فردي. اللي يقول "سكرو" وميطلعش أقل واحد، نقطه في الجولة بتتضاعف لوحدها.</div>';
   return h;
 }
+function addKnown(p){if(!draftNames.includes(p)&&draftNames.filter(x=>x).length<12){
+  const i=draftNames.findIndex(x=>!x);if(i>=0)draftNames[i]=p;else draftNames.push(p);render();}}
 function goSetup(){
-  const names=draftNames.map(s=>s.trim()).filter(s=>s);
-  const uniq=[...new Set(names)];
+  const uniq=[...new Set(draftNames.map(s=>s.trim()).filter(s=>s))];
   if(uniq.length<2){alert2('اكتب اسمين على الأقل');return;}
   startGame(uniq);
 }
-function alert2(m){const el=document.getElementById('app');el.insertAdjacentHTML('afterbegin','<div class="confirmline" id="alrt"><span>'+esc(m)+'</span><button class="nod" onclick="document.getElementById(\'alrt\').remove()">تمام</button></div>');}
 
 function vGame(){
   const t=totals(cur),ws=winnerIdxs(t),li=loserIdx(t);
@@ -222,7 +417,7 @@ function vGame(){
   h+='</div>';
   return h;
 }
-function openRound(){draftScores=cur.players.map(()=> '');draftCaller='';go('addround');}
+function openRound(){draftScores=cur.players.map(()=>'');draftCaller='';go('addround');}
 
 function vAddRound(){
   let h='<div class="card"><h3 style="margin-top:0">جولة '+(cur.rounds.length+1)+' - نقط كل لاعب</h3>';
@@ -239,9 +434,8 @@ function vAddRound(){
 }
 
 function vHistory(){
-  let h='';
   if(!hist.length)return '<div class="empty">📅<br>لسه مفيش نتايج محفوظة.<br>العب أول لعبة وخلّصها وهتلاقيها هنا بتاريخها.</div>';
-  h+='<div class="note" style="margin-bottom:14px">بنحتفظ بالنتايج سنة كاملة من تاريخ كل لعبة، وبعدها بتمسح لوحدها. عدد النتايج المحفوظة: '+hist.length+'</div>';
+  let h='<div class="note" style="margin-bottom:14px">بنحتفظ بالنتايج سنة كاملة من تاريخ كل لعبة، وبعدها بتمسح لوحدها. عدد النتايج المحفوظة: '+hist.length+'</div>';
   hist.forEach(g=>{
     const t=g.totals||totals(g),ws=winnerIdxs(t);
     h+='<div class="hitem"><div class="top"><span class="hdate">'+fmtDate(g.date)+'</span></div>'
@@ -276,10 +470,86 @@ function vHDetail(){
     +(g.rounds.some(r=>r.caller!==null)?'<div class="roundline">🗣️ = اللاعب اللي قال سكرو في الجولة: '+[...new Set(g.rounds.filter(r=>r.caller!==null).map(r=>g.players[r.caller]))].map(esc).join('، ')+'</div>':'')
     +'</div>'
     +'<button class="btn" onclick="samePlayers(\''+g.id+'\')">🔁 نفس اللاعبين تاني</button>'
-    +'<button class="btn secondary" onclick="shareGame(hist.find(x=>x.id===\''+g.id+'\'))">📤 ابعت النتيجة واتساب</button>'
+    +'<button class="btn secondary" onclick="shareImage(hist.find(x=>x.id===\''+g.id+'\'))">🖼️ ابعت النتيجة صورة</button>'
+    +'<button class="btn secondary" onclick="shareGame(hist.find(x=>x.id===\''+g.id+'\'))">📤 ابعتها نص واتساب</button>'
     +'<button class="btn danger" onclick="pendingDelete=\''+g.id+'\';go(\'history\')">🗑️ امسح النتيجة دي</button>'
     +'<button class="btn secondary" onclick="go(\'history\')">رجوع</button>';
   return h;
+}
+
+function vRank(){
+  const r=monthRanking(0);
+  const now=new Date();
+  const monthName=now.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+  let h='<div class="card"><h3 style="margin-top:0">🏆 ترتيب شهر '+monthName+'</h3>';
+  if(!r.length)h+='<div class="empty">مفيش نتايج الشهر ده لسه.<br>العب واخلص لعبة وهيظهر الترتيب هنا.</div>';
+  r.forEach((p,i)=>{
+    const medal=i===0?'👑':i===1?'🥈':i===2?'🥉':(i===r.length-1&&r.length>1?'🐢':(i+1));
+    const title=i===0?'ملك السكرو':(i===r.length-1&&r.length>1?'أكبر سكرو':'');
+    h+='<div class="rankrow"><div class="rk">'+medal+'</div>'
+      +'<div class="rn">'+esc(p.name)+(title?' <span class="chip gold">'+title+'</span>':'')
+      +'<div class="rs">'+p.wins+' فوز من '+p.games+' لعبة · متوسط '+p.avg+' نقطة</div></div></div>';
+  });
+  h+='</div><div class="note">الترتيب بيتحسب من نتايج الشهر الحالي: الأكثر فوزًا هو ملك السكرو 👑 ولو فيه تعادل الأقل متوسط نقط يكسب.</div>';
+  return h;
+}
+
+function vStats(){
+  const ps=allPlayers();
+  if(!ps.length)return '<div class="empty">📊<br>مفيش إحصائيات لسه.<br>العب واخلص لعبة وهتظهر إحصائيات كل لاعب هنا.</div>';
+  let h='<div class="card"><h3 style="margin-top:0">📊 إحصائيات اللاعبين (آخر سنة)</h3></div>';
+  ps.forEach(p=>{
+    const s=playerStats(p);const title=kingTitle(p);
+    h+='<div class="pitem" onclick="detailPlayer=\''+esc(p).replace(/'/g,"\\'")+'\';go(\'pdetail\')">'
+      +'<div><div class="pn">'+esc(p)+(title?' <span class="chip gold">'+title+'</span>':'')+'</div>'
+      +'<div class="ps">'+s.games+' لعبة · '+s.wins+' فوز · متوسط '+s.avg+'</div></div>'
+      +'<div style="color:var(--dim)">‹</div></div>';
+  });
+  return h;
+}
+function vPDetail(){
+  const p=detailPlayer;
+  if(!p||!allPlayers().includes(p))return vStats();
+  const s=playerStats(p);const title=kingTitle(p);
+  const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const now=new Date();
+  let maxV=0;s.monthly.forEach(m=>{const v=m.n?m.sum/m.n:0;if(v>maxV)maxV=v;});
+  let bars='';
+  s.monthly.forEach((m,idx)=>{
+    const v=m.n?Math.round(m.sum/m.n):0;
+    const hgt=maxV?Math.max(3,Math.round(v/maxV*80)):3;
+    const mi=(now.getMonth()-11+idx+48)%12;
+    bars+='<div class="bar"><span class="bv">'+(m.n?v:'')+'</span><div class="bb" style="height:'+hgt+'px;'+(m.n?'':'opacity:.2')+'"></div><span class="bl">'+MONTHS[mi]+'</span></div>';
+  });
+  let h='<div class="card"><h3 style="margin-top:0">'+esc(p)+(title?' <span class="chip gold">'+title+'</span>':'')+'</h3>'
+    +'<div class="statgrid">'
+    +'<div class="statbox"><div class="sv">'+s.games+'</div><div class="sl">لعبة</div></div>'
+    +'<div class="statbox"><div class="sv">'+s.wins+'</div><div class="sl">فوز 👑</div></div>'
+    +'<div class="statbox"><div class="sv">'+s.avg+'</div><div class="sl">متوسط النقط</div></div>'
+    +'<div class="statbox"><div class="sv">'+(s.games?Math.round(s.wins/s.games*100)+'%':'-')+'</div><div class="sl">نسبة الفوز</div></div>'
+    +'<div class="statbox"><div class="sv">'+(s.best!==null?s.best:'-')+'</div><div class="sl">أحسن جولة 🌟</div></div>'
+    +'<div class="statbox"><div class="sv">'+(s.worst!==null?s.worst:'-')+'</div><div class="sl">أسوأ جولة 💥</div></div>'
+    +'</div></div>'
+    +'<div class="card"><h3 style="margin-top:0">متوسط النقط كل شهر (آخر 12 شهر)</h3>'
+    +'<div class="chart">'+bars+'</div></div>'
+    +'<button class="btn secondary" onclick="go(\'stats\')">رجوع</button>';
+  return h;
+}
+
+function vSettings(){
+  return '<div class="card"><h3 style="margin-top:0">⚙️ الإعدادات</h3>'
+  +'<div class="setrow"><div><div class="sl2">الوضع الفاتح ☀️</div><div class="sd">بدّل بين الغامق والفاتح</div></div>'
+  +'<label class="switch" style="margin:0"><input type="checkbox" '+(settings.theme==='light'?'checked':'')+' onchange="toggleTheme()"><span class="slider"></span></label></div>'
+  +'<div class="setrow"><div><div class="sl2">الصوت 🔊</div><div class="sd">صوت خفيف عند تسجيل الجولة ونهاية اللعبة</div></div>'
+  +'<label class="switch" style="margin:0"><input type="checkbox" '+(settings.sound?'checked':'')+' onchange="settings.sound=this.checked;saveSettings()"><span class="slider"></span></label></div>'
+  +'</div>'
+  +'<div class="card"><h3 style="margin-top:0">💾 النسخ الاحتياطي</h3>'
+  +'<p style="color:var(--dim);font-size:14px;line-height:1.8">نزّل كل نتايجك في ملف واحفظه، وارجّعها تاني في أي وقت أو على موبايل تاني.</p>'
+  +'<button class="btn secondary" onclick="exportBackup()">⬇️ نزّل نسخة احتياطية</button>'
+  +'<button class="btn secondary" onclick="document.getElementById(\'importFile\').click()">⬆️ ارجّع نسخة محفوظة</button>'
+  +(confirmImport?'<div class="confirmline"><span>الملف فيه '+confirmImport.history.length+' نتيجة. الرجوع هيستبدل النتايج الحالية!</span><button class="yesd" onclick="applyImport()">استبدال</button><button class="nod" onclick="confirmImport=null;render()">لأ</button></div>':'')
+  +'</div>'
+  +'<div class="note">عداد سكرو 🃏 · مجاني وبدون إعلانات · كل حاجة بتتحفظ على جهازك بس · v2</div>';
 }
 
 function vRules(){
@@ -312,12 +582,16 @@ function render(){
   else if(screen==='addround')h=cur?vAddRound():vHome();
   else if(screen==='history')h=vHistory();
   else if(screen==='hdetail')h=vHDetail();
+  else if(screen==='rank')h=vRank();
+  else if(screen==='stats')h=vStats();
+  else if(screen==='pdetail')h=vPDetail();
+  else if(screen==='settings')h=vSettings();
   else if(screen==='rules')h=vRules();
   document.getElementById('app').innerHTML=h;
   tabsHTML();
 }
+applyTheme();
 render();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
 </body>
 </html>
